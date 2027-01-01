@@ -4,7 +4,7 @@
 
 # ARTEX
 
-[English](README.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md)
+[English](README.upstream.md) · [Bahasa Indonesia](README.upstream.id.md) · [Deutsch](README.upstream.de.md) · [简体中文](README.upstream.zh-CN.md)
 
 **自主渗透测试，每项发现都有据可查。**
 

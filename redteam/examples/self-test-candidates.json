@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "scan_id": "nuclei-pipeline-self-test",
+  "task_id": "self-test",
+  "candidates": [
+    {
+      "cve_id": "SELF-TEST-NOT-A-CVE",
+      "ip": "192.0.2.254",
+      "port": 18080,
+      "protocol": "tcp",
+      "service": "http",
+      "product": "self-test-http (Docker Desktop host gateway; adjust for your host)",
+      "version": "1.0",
+      "confidence": "low",
+      "nuclei_templates": [
+        {"template_id": "tech-detect", "severity": "info", "auto_tier": "safe-auto"},
+        {"template_id": "http-missing-security-headers", "severity": "info", "auto_tier": "safe-auto"}
+      ]
+    }
+  ]
+}

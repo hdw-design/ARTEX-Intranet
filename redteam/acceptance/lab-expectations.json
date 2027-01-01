@@ -1,0 +1,27 @@
+{
+  "R01": {
+    "host": "192.0.2.131",
+    "open_ports": 23,
+    "candidates": 324,
+    "unique_cves": 323,
+    "plan_batches": 4,
+    "plan_templates": 9,
+    "hits": 2
+  },
+  "R02": {
+    "host": "192.0.2.129",
+    "open_ports": 1,
+    "candidates": 11,
+    "unique_cves": 11,
+    "plan_batches": 0,
+    "plan_templates": 0,
+    "hits": 0,
+    "coverage_gap": "no_eligible_templates"
+  },
+  "R03": {
+    "host": "192.0.2.130",
+    "nmap_status": "services_found",
+    "open_ports": 3,
+    "candidates": 0
+  }
+}

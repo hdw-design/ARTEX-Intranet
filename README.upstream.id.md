@@ -4,7 +4,7 @@
 
 # ARTEX
 
-[English](README.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md)
+[English](README.upstream.md) · [Bahasa Indonesia](README.upstream.id.md) · [Deutsch](README.upstream.de.md) · [简体中文](README.upstream.zh-CN.md)
 
 **Uji penetrasi otonom yang menyimpan buktinya.**
 

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "scan_id": "lab-metasploitable2-synthetic",
+  "source": {
+    "format": "nmap-normalized",
+    "note": "Synthetic fingerprint sample for VulnKB smoke test only; not a live scan."
+  },
+  "hosts": [
+    {
+      "ip": "192.0.2.92",
+      "hostnames": ["metasploitable.lab"],
+      "status": "up",
+      "services": [
+        {
+          "port": 21,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "ftp",
+          "product": "vsftpd",
+          "version": "2.3.4",
+          "extrainfo": "",
+          "cpes": ["cpe:/a:vsftpd:vsftpd:2.3.4"],
+          "scripts": []
+        },
+        {
+          "port": 445,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "netbios-ssn",
+          "product": "Samba smbd",
+          "version": "3.0.20-Debian",
+          "extrainfo": "",
+          "cpes": ["cpe:/a:samba:samba:3.0.20"],
+          "scripts": []
+        }
+      ]
+    }
+  ],
+  "stats": {"hosts_total": 1, "hosts_up": 1, "services_open": 2}
+}

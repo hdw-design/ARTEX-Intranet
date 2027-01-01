@@ -1,0 +1,25 @@
+# Dedicated minimal read-only AD/SMB worker (Debian 12 slim, Python 3.11).
+# The official Debian slim image is pinned by registry digest.  Override
+# BASE_IMAGE only with an operator-controlled, digest-pinned image.
+ARG BASE_IMAGE=debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
+FROM ${BASE_IMAGE}
+
+USER 0
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update -qq \
+    && apt-get install -y --no-install-recommends \
+        python3=3.11.2-1+b1 \
+        python3-ldap3=2.9.1-2 \
+        python3-impacket=0.10.0-4 \
+        python3-ldapdomaindump=0.9.3-2 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/redteam
+COPY ad_readonly.py /opt/redteam/ad_readonly.py
+RUN chmod 0555 /opt/redteam/ad_readonly.py \
+    && chmod 0755 /opt/redteam
+
+USER 10001:10001
+ENTRYPOINT ["/usr/bin/python3", "/opt/redteam/ad_readonly.py"]

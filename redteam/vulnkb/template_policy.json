@@ -1,0 +1,8 @@
+{
+  "_comment": "人工维护的模板分级覆盖。auto_tier 的计算规则见 import_nuclei_templates.py；只有显式放进 exploit_approved_ids 的模板才会得到 exploit-approved。",
+  "forbidden_ids": [],
+  "exploit_approved_ids": [],
+  "force_needs_approval_ids": [],
+  "force_safe_auto_ids": []
+}
+
