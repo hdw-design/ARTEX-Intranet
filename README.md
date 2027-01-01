@@ -123,6 +123,7 @@ README.upstream*.md                  上游原版 README（保留，勿与本文
 | 想了解 | 看这里 |
 |---|---|
 | 项目动机、能力边界、想和社区讨论的问题 | [docs/REDTEAM-COMMUNITY-DISCUSSION-20270101.md](docs/REDTEAM-COMMUNITY-DISCUSSION-20270101.md) |
+| 下一阶段路线图（AI 分工 + 能力补齐） | [docs/REDTEAM-NEXT-ROADMAP-20270101.md](docs/REDTEAM-NEXT-ROADMAP-20270101.md) |
 | 扩展模块目录与历史 | [redteam/README.md](redteam/README.md)、[redteam/PROGRESS.md](redteam/PROGRESS.md)、[redteam/UPSTREAM.md](redteam/UPSTREAM.md) |
 | 演练流程与验收命令 | [redteam/ENGAGEMENTS.md](redteam/ENGAGEMENTS.md) |
 | AD/SMB 只读采集 | [redteam/ad/README.md](redteam/ad/README.md) |
