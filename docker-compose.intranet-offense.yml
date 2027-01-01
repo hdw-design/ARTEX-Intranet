@@ -1,0 +1,67 @@
+# Overlay for the intranet-offense derivative. Use after the official GHCR
+# Compose file (and the Desktop overlay when running Docker Desktop):
+#
+#   docker compose -p artex-intranet-offense \
+#     -f docker-compose.ghcr.yml \
+#     -f docker-compose.desktop.yml \
+#     -f docker-compose.intranet-offense.yml \
+#     build artex-worker
+#
+# Then start the stack (same -f list). The runner is told to spawn the
+# derived worker image instead of the upstream worker image. The derived
+# image is local-only; it is not published to GHCR.
+services:
+  artex-worker:
+    image: artex-worker-intranet:0.7.3
+    build:
+      context: .
+      dockerfile: Dockerfile.worker.intranet
+
+  artex:
+    # Optional host ports allow a second, isolated test stack to run beside an
+    # existing 8787/8788 deployment. Override the base mappings completely so
+    # Compose does not leave the original host ports attached.
+    ports: !override
+      - "${ARTEX_BIND_ADDR:-127.0.0.1}:${ARTEX_HTTP_PORT:-8787}:8787"
+      - "127.0.0.1:${ARTEX_RECORDING_PORT:-8788}:8788"
+    depends_on:
+      # Copy the extension skill into the Docker-managed skills volume before
+      # the panel starts. A Windows host bind-mount would be world-writable on
+      # Docker Desktop and fail the panel's fail-closed skill isolation check.
+      intranet-skill-seed:
+        condition: service_completed_successfully
+
+  intranet-skill-seed:
+    image: artex-worker-intranet:0.7.3
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        rm -rf /app/skills-seed/redteam-intranet &&
+        cp -a /app/skills/redteam-intranet /app/skills-seed/redteam-intranet &&
+        chmod 0755 /app/skills-seed/redteam-intranet &&
+        chmod 0644 /app/skills-seed/redteam-intranet/SKILL.md
+    volumes:
+      - skills:/app/skills-seed
+    restart: "no"
+
+  artex-runner:
+    # Use the pinned upstream runner; the intranet overlay no longer needs a
+    # custom runner build. This also avoids rebuilding the Go runner image.
+    image: ghcr.io/baarai/artex-runner:0.7.3
+    # Docker Desktop's stock desktop overlay swaps the panel's /app/data to a
+    # named volume but leaves the runner on the host ./data/tasks bind mount,
+    # so the panel writes files into one workspace while the runner mounts an
+    # empty directory into the worker. Share the named volume instead and tell
+    # the runner the Docker-managed host path of that volume for worker binds.
+    volumes: !override
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/app/data
+    environment:
+      ARTEX_WORKER_IMAGE: artex-worker-intranet:0.7.3
+      ARTEX_HOST_WORKSPACE_ROOT: /var/lib/docker/volumes/${ARTEX_INTRANET_DATA_VOLUME:-artex-intranet-data}/_data/tasks
+      ARTEX_HOST_AUDIT_ROOT: /var/lib/docker/volumes/${ARTEX_INTRANET_DATA_VOLUME:-artex-intranet-data}/_data/egress-audit
+
+volumes:
+  data:
+    name: ${ARTEX_INTRANET_DATA_VOLUME:-artex-intranet-data}

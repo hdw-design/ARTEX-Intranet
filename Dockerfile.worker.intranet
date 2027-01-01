@@ -1,0 +1,30 @@
+# Intranet-offense worker: official v0.7.3 task worker plus the already-pinned
+# Nuclei engine and offline template set shipped in the official ARTEX panel
+# image. The upstream v0.7.3 worker image only contains ffuf and the
+# task-proxy nmap wrapper, while its nuclei-scan skill describes Nuclei as
+# preinstalled; this derived image closes that gap without rebuilding the
+# scanner or downloading templates at runtime.
+
+FROM ghcr.io/baarai/artex:0.7.3@sha256:a9a5ea8c11bc9c6aa82304a7c73915e1f1a1a0934ac78d1eae748e8ac181351a AS toolbox
+FROM ghcr.io/baarai/artex-worker:0.7.3@sha256:539e1618d3013fa49a4135ea5a70151ea187363def6b8d8958adcd2c368ecdb8
+
+USER root
+
+COPY --from=toolbox /usr/local/bin/nuclei /usr/local/bin/nuclei
+COPY --from=toolbox /opt/nuclei-templates /opt/nuclei-templates
+COPY skills/redteam-intranet /app/skills/redteam-intranet
+
+RUN chmod 0755 /usr/local/bin/nuclei \
+    && chmod -R a+rX /opt/nuclei-templates \
+    && chmod 0755 /app/skills/redteam-intranet \
+    && chmod 0644 /app/skills/redteam-intranet/SKILL.md \
+    && test -x /usr/local/bin/nuclei \
+    && test -d /opt/nuclei-templates \
+    && test -r /app/skills/redteam-intranet/SKILL.md
+
+# Keep the pinned template set offline and deterministic, matching upstream.
+ENV NUCLEI_TEMPLATES_DIR=/opt/nuclei-templates \
+    DISABLE_NUCLEI_TEMPLATES_PUBLIC_DOWNLOAD=true
+
+# The base image drops to this executor; restore it after root-owned COPY/RUN.
+USER 10001:10001

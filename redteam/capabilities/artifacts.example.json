@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "description": "Operator artifact allowlist example. Copy to artifacts.json (gitignored) and add real entries with immutable versions and verified SHA-256.",
+  "artifacts": [
+    {
+      "format": "file",
+      "version": "0.1.0",
+      "filename": "demo.txt",
+      "sha256": "9484a5bd5f7ebba6332ae4acc4a785ea8c3ea6edb38eb60b11e423c426ae4baf",
+      "source": {
+        "type": "file",
+        "path": "fixtures/demo-artifact.txt"
+      },
+      "description": "Local framework smoke-test artifact; not a real tool.",
+      "id": "demo-pack"
+    }
+  ]
+}

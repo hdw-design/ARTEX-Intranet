@@ -1,3 +1,7 @@
+> **内网红队方向薄二开 fork**：基于 [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) v0.7.3（AGPL-3.0，保留上游 LICENSE）。
+> 出发点、二开来源、借鉴项目与希望社区讨论的问题见
+> [docs/REDTEAM-COMMUNITY-DISCUSSION-20270101.md](docs/REDTEAM-COMMUNITY-DISCUSSION-20270101.md)。
+
 <div align="center">
 
 <img src="web/public/logo.svg" width="84" alt="ARTEX logo" />

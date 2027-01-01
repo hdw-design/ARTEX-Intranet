@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "description": "Deterministic next-step hints for verified host capabilities. Rules are operator-editable and never create findings or evidence by themselves.",
+  "rules": [
+    {
+      "id": "lateral.smb.from-credentials",
+      "requires": ["valid_credentials"],
+      "next_capability": "lateral_smb",
+      "next_catalog_id": "lateral.smb",
+      "suggested_action": "Use validated credentials against SMB/WinRM on approved next-hop assets; verify access before recording lateral movement."
+    },
+    {
+      "id": "post.pivot.from-shell",
+      "requires": ["uid0_shell"],
+      "next_capability": "pivot",
+      "next_catalog_id": "post.pivot",
+      "suggested_action": "From the verified shell, enumerate in-scope internal networks and establish an approved pivot; do not widen scope."
+    },
+    {
+      "id": "credential.access.from-shell",
+      "requires": ["uid0_shell"],
+      "next_capability": "credential_access",
+      "next_catalog_id": "",
+      "suggested_action": "Collect local credentials or hashes from the compromised host after operator approval; store only handles/provenance."
+    },
+    {
+      "id": "privilege.escalation.from-command",
+      "requires": ["execute_command"],
+      "next_capability": "privilege_escalation",
+      "next_catalog_id": "",
+      "suggested_action": "Enumerate local privilege-escalation paths from the verified execution context."
+    },
+    {
+      "id": "recon.fuzz.from-http",
+      "requires": ["http_endpoint"],
+      "next_capability": "content_discovery",
+      "next_catalog_id": "recon.wordlist_fuzz",
+      "suggested_action": "Run approved HTTP content discovery with an operator-provided wordlist."
+    },
+    {
+      "id": "ad.kerberos.from-domain",
+      "requires": ["domain_network_access"],
+      "next_capability": "ad_kerberos_enum",
+      "next_catalog_id": "ad.kerberos_enum",
+      "suggested_action": "Enumerate Kerberos/AD objects in the approved domain using the operator-provisioned adapter."
+    }
+  ]
+}

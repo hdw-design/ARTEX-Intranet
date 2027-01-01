@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+vulnkb/data/
+scans/
+nuclei/runs/
+bridge/state/
+capabilities/state/
+capabilities/installed/
+capabilities/artifacts.json
+engagements/

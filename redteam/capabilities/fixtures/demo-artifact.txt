@@ -1,0 +1,2 @@
+ARTEX capability sync demo artifact
+Generated for local verification; replace with real operator artifacts.
